@@ -106,8 +106,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .brand b{font-weight:800}
 .brand span{color:var(--muted);font-weight:500}
 .nav{display:flex;align-items:center;gap:30px}
-.nav a{font-size:.92rem;color:var(--muted);transition:color .2s}
+.nav a{font-size:.92rem;color:rgba(244,239,230,.88);transition:color .2s}
 .nav a:hover{color:var(--ink)}
+.nav a.active{color:var(--gold)}
 .nav .btn{margin-left:6px}
 .burger{display:none;width:44px;height:44px;align-items:center;justify-content:center}
 .burger svg{width:24px;height:24px}
@@ -209,11 +210,18 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 }
 .filter:hover{color:var(--ink);border-color:var(--line-strong)}
 .filter.active{background:var(--gold);color:#0B0B0D;border-color:var(--gold);font-weight:600}
+.filter-count{
+  display:inline-block;margin-left:8px;padding:1px 7px;border-radius:100px;
+  font-family:var(--mono);font-size:.72rem;
+  background:rgba(244,239,230,.1);color:inherit;
+}
+.filter.active .filter-count{background:rgba(11,11,13,.18)}
 
-.grid{column-count:3;column-gap:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;row-gap:0;grid-auto-rows:4px;grid-auto-flow:dense}
 .card{
-  position:relative;break-inside:avoid;margin-bottom:16px;overflow:hidden;
+  position:relative;margin-bottom:16px;overflow:hidden;
   border:1px solid var(--line);background:var(--bg-2);cursor:pointer;
+  grid-row-end:span 60;
 }
 .card img{width:100%;transition:transform .6s var(--ease),filter .4s;filter:grayscale(.12)}
 .card:hover img{transform:scale(1.06);filter:grayscale(0)}
@@ -251,6 +259,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .lb-close:hover,.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
 .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
 .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-caption{
+  position:absolute;left:0;right:0;bottom:0;padding:20px 5vw 26px;
+  text-align:center;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,6,7,.85),transparent);
+}
+.lb-caption .tag{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.lb-caption .ttl{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
 
 /* ---------- clips / showreel ---------- */
 .clips-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
@@ -308,6 +323,14 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .svc h3{font-family:var(--serif);font-size:1.3rem;margin-bottom:8px}
 .svc p{color:var(--muted);font-size:.9rem}
 
+/* ---------- process ---------- */
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process-step{padding:32px 28px;border:1px solid var(--line);background:var(--bg-2);transition:.3s var(--ease)}
+.process-step:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.process-num{font-family:var(--mono);font-size:.85rem;color:var(--gold);letter-spacing:.12em}
+.process-step h3{font-family:var(--serif);font-size:1.3rem;margin:14px 0 8px}
+.process-step p{color:var(--muted);font-size:.92rem}
+
 /* ---------- contact ---------- */
 .contact{text-align:center;position:relative}
 .contact .bigstar{width:54px;height:54px;color:var(--gold);margin:0 auto 22px}
@@ -319,6 +342,21 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .soc{width:52px;height:52px;border:1px solid var(--line-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.25s var(--ease)}
 .soc svg{width:22px;height:22px}
 .soc:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+.contact-form-wrap{max-width:520px;margin:48px auto 0;text-align:left}
+.form-lede{color:var(--muted);font-size:.92rem;margin-bottom:18px;text-align:center}
+.hp-field{position:absolute;left:-9999px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:flex;gap:14px}
+.form-row input,.contact-form textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line-strong);color:var(--ink);
+  padding:12px 14px;font-family:var(--sans);font-size:.95rem;border-radius:2px;
+  transition:border-color .2s var(--ease);
+}
+.form-row input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold)}
+.contact-form textarea{resize:vertical;min-height:100px}
+.contact-form button{align-self:center;margin-top:4px}
+.form-status{text-align:center;color:var(--gold);font-size:.88rem;min-height:1.2em;margin-top:2px}
 
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);padding:46px 0;background:var(--bg)}
@@ -351,8 +389,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .about-media{max-width:420px}
   .clips-grid{grid-template-columns:1fr}
   .clip-main{min-height:320px}
-  .grid{column-count:2}
+  .grid{grid-template-columns:repeat(2,1fr)}
   .svc-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:680px){
   .nav{display:none}
@@ -363,10 +402,12 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .stat .lbl{margin-top:0}
   .creds{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:1fr}
-  .grid{column-count:1}
+  .process-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
   .frame-star{width:64px;height:64px;right:-14px;bottom:-14px}
   .about-badge{left:0}
   .lb-prev{left:8px}.lb-next{right:8px}
+  .form-row{flex-direction:column}
 }
 
 @media(prefers-reduced-motion:reduce){
